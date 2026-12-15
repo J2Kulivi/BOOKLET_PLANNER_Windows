@@ -8,8 +8,11 @@ from core.page_manager import parse_blank_positions
 class TestImposition(unittest.TestCase):
     def test_calculate_adjustment_multiple_of_four(self):
         result = calculate_adjustment(22)
+        self.assertEqual(result["original_pages"], 22)
+        self.assertEqual(result["blank_pages"], 2)
         self.assertEqual(result["total_pages"], 24)
-        self.assertEqual(result["blank_count"], 2)
+        self.assertEqual(result["sheets"], 6)
+        self.assertEqual(result["blank_page_numbers"], [23, 24])
 
     def test_parse_blank_positions(self):
         self.assertEqual(parse_blank_positions("5, 12"), [5, 12])
@@ -41,7 +44,7 @@ class TestImposition(unittest.TestCase):
 
     def test_page_label(self):
         self.assertEqual(page_label(1), "1")
-        self.assertEqual(page_label("BLANK"), "B")
+        self.assertEqual(page_label("BLANK"), "BLANK")
 
 
 if __name__ == "__main__":
