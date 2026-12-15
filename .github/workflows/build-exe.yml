@@ -30,7 +30,10 @@ jobs:
           pip install pyinstaller pytest
 
       - name: Run unit tests
-        run: pytest
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = "."
+          python -m pytest
 
       - name: Build EXE with PyInstaller
         shell: pwsh
